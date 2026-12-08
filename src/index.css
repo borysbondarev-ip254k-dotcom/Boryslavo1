@@ -1,0 +1,1266 @@
+/* =========================================
+   1. ЗМІННІ ТА БАЗА
+   ========================================= */
+:root {
+  --brand: #ff4500;
+  --brand-light: #ffa500;
+  
+  /* Світла тема */
+  --bg-body: linear-gradient(to bottom, #ffcccb, #fff6a2);
+  --bg-card: #f7dd69;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fff8f3;
+  --text: #333333;
+  --text-muted: #7a5c47;
+  --border-color: #ffd8c2;
+  --border-input: #b9a08c;
+}
+
+/* Темна тема (остаточні кольори) */
+[data-theme="dark"] {
+  --bg-body: #0f0f0f;
+  --bg-card: #1a1a1a;
+  --bg-surface: #151515;
+  --bg-subtle: #222222;
+  --text: #d1d1d1;
+  --text-muted: #8a8a8a;
+  --border-color: #333333;
+  --border-input: #444444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--bg-body);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--brand);
+}
+
+/* =========================================
+   2. ЗАГАЛЬНІ КОМПОНЕНТИ
+   ========================================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: var(--bg-surface);
+  color: var(--brand);
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid var(--brand);
+}
+
+/* =========================================
+   3. ХЕДЕР ТА НАВІГАЦІЯ
+   ========================================= */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background-color: var(--brand);
+  padding: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.site-logo img {
+  height: 56px;
+  width: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.site-header nav {
+  display: block;
+  margin-left: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header .nav-list a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.site-header .nav-list a:hover,
+.site-header .nav-list a:focus-visible,
+.site-header .nav-list a[aria-current="page"] {
+  border-bottom-color: #ffffff;
+  outline: none;
+  font-weight: 700;
+}
+.site-header .nav-list a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+  border-bottom-color: transparent;
+}
+
+/* Меню користувача */
+.user-menu {
+  position: relative;
+}
+.user-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+.user-menu__toggle:hover,
+.user-menu__toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.25);
+}
+.user-menu__name {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 200px;
+  background: var(--bg-surface);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 100;
+  animation: dropdown-fade 0.15s ease-out;
+}
+@keyframes dropdown-fade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.user-menu__header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.user-menu__header strong { color: var(--brand); font-size: 0.95rem; }
+.user-menu__header small { color: var(--text-muted); font-size: 0.8rem; }
+.user-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+.user-menu__item:hover { background: var(--bg-subtle); color: var(--brand); }
+.user-menu__item--danger { color: #c93400; border-top: 1px solid var(--border-color); }
+
+/* =========================================
+   4. СІТКА ТА КАРТКИ СТРАВ
+   ========================================= */
+h2, .dish-category__title {
+  text-align: center;
+}
+.dish-category { margin-block: 2rem; }
+.dish-category__title {
+  color: var(--brand);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.dish-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.dish-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column; /* Для притискання ціни до низу */
+  padding: 1rem;
+  border: 3px solid var(--brand-light);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.dish-card:hover { transform: scale(1.02); border-color: var(--brand); }
+.dish-card--selected {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand), 0 6px 16px rgba(255, 69, 0, 0.25);
+  transform: translateY(-3px);
+}
+
+.dish-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 3px solid var(--bg-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  margin-bottom: 0.75rem;
+  background: var(--bg-subtle);
+  display: block;
+}
+.dish-card__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-style: italic;
+  border: 3px solid var(--border-color);
+}
+
+/* Вирівнювання заголовка (2 рядки) */
+.dish-card h3 {
+  margin: 0.5rem 0;
+  color: var(--brand);
+  min-height: 3.2rem; 
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.dish-card h3 a { color: inherit; text-decoration: none; }
+.dish-card h3 a:hover { text-decoration: underline; }
+
+.dish-card .category {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+.dish-card .composition, .dish-card .weight {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+/* Притискаємо ціну та кнопку до низу */
+.dish-card .price {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: auto; 
+}
+
+.dish-card__go { margin: 0.75rem 0 0; text-align: center; }
+.dish-card__go-link {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  background: var(--brand);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.dish-card__go-link:hover { background: #e03e00; color: #fff; }
+
+.status { font-weight: 600; color: #8a4b00; }
+.available { color: #176139; }
+.diet { color: var(--text-muted); font-size: 0.9rem; }
+
+/* =========================================
+   5. ФОРМИ ТА КНОПКИ
+   ========================================= */
+.form-field {
+  display: grid;
+  gap: 0.375rem;
+  margin-block: 1rem;
+  max-width: 36rem;
+}
+.form-field label { font-weight: 600; }
+.form-field input, .form-field textarea, .form-field select {
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid var(--border-input);
+  border-radius: 0.375rem;
+  font: inherit;
+  background: var(--bg-surface);
+  color: var(--text);
+}
+.form-field textarea { resize: vertical; }
+.field-hint { margin: 0; color: var(--text-muted); }
+.field-error { margin: 0; color: #9c1c24; font-weight: 600; font-size: 0.9rem; }
+[data-theme="dark"] .field-error { color: #ff6b6b; }
+[aria-invalid="true"] { border-color: #9c1c24 !important; outline: none; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.app-button {
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--brand);
+  border-radius: 0.375rem;
+  font: inherit;
+  cursor: pointer;
+}
+.app-button-primary { background: var(--brand); color: white; }
+.app-button-secondary { background: var(--bg-surface); color: var(--brand); }
+.app-button:disabled { opacity: 0.65; cursor: default; }
+
+button[aria-pressed="true"] {
+  background-color: var(--brand);
+  color: #ffffff;
+  border-color: var(--brand);
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.empty-state {
+  padding: 1rem;
+  border: 1px solid var(--brand-light);
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+}
+
+/* =========================================
+   6. КОНКРЕТНІ СЕКЦІЇ (Меню, факти, замовлення)
+   ========================================= */
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-surface);
+  border-radius: 12px;
+}
+.checkbox-field { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; cursor: pointer; }
+
+/* Цікаві факти */
+.facts-grid {
+  list-style: none;
+  padding: 1.5rem 1rem 0;
+  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 2rem 1rem;
+}
+.fact-card {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.5rem 1.25rem 1.25rem;
+  background: var(--bg-surface);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(255, 69, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.fact-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(255, 69, 0, 0.18); border-color: var(--brand); }
+.fact-card__number {
+  position: absolute; top: -0.75rem; left: 1.25rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.5rem; height: 2.5rem; padding: 0 0.5rem;
+  background: linear-gradient(135deg, #ff4500 0%, #e03e00 100%);
+  color: #ffffff; font-size: 0.875rem; font-weight: 700;
+  border-radius: 999px; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(255, 69, 0, 0.35);
+}
+.fact-card__content { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; text-align: left; }
+.fact-card__title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--brand); line-height: 1.35; }
+.fact-card__body { margin: 0; color: var(--text-muted); line-height: 1.55; font-size: 0.95rem; }
+
+/* Блоки */
+.home-block {
+  max-width: 1100px; margin: 2rem auto;
+  background: var(--bg-surface); border: 3px solid var(--brand);
+  border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(255, 69, 0, 0.15);
+}
+.home-block__body { padding: 1.75rem 2rem 2rem; background: var(--bg-surface); }
+.home-block__title { margin: 0 0 1rem; color: var(--brand); text-align: center; font-size: 1.6rem; }
+.home-block__body p { margin: 0 0 1rem; color: var(--text); line-height: 1.65; }
+
+.menu-block {
+  max-width: 1100px; margin: 2rem auto;
+  background: var(--bg-subtle); border: 3px solid var(--brand);
+  border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(255, 69, 0, 0.15);
+}
+.menu-block__header { padding: 1.75rem 2rem 1rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); text-align: center; }
+.menu-block__title { margin: 0 0 0.35rem; color: var(--brand); font-size: 1.6rem; }
+.menu-block__summary { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.menu-block__filters { padding: 1.25rem 2rem 0.5rem; background: var(--bg-subtle); }
+.menu-block__filters .menu-filters { margin-bottom: 0; padding: 0; background: transparent; border-radius: 0; }
+.menu-block__count { margin: 0; padding: 0.5rem 2rem 1rem; color: var(--text-muted); font-size: 0.9rem; text-align: left; }
+
+.menu-list { width: 100%; margin: 2rem 0; padding: 0 2rem; }
+.menu-list__cta { margin: 2rem 0 0; text-align: center; }
+
+/* Hero */
+.hero { background: #0d0d0d; }
+.hero__image { width: 100%; max-height: 420px; overflow: hidden; }
+.hero__image img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; display: block; }
+.hero__info { background: #0d0d0d; color: #e6e6e6; padding: 1.25rem 2rem; }
+.hero__info-inner { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 640px) { .hero__info-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.hero__label { color: #8a8a8a; font-size: 0.875rem; margin: 0 0 0.25rem; }
+.hero__value { color: #fff; font-size: 0.95rem; line-height: 1.5; margin: 0 0 0.6rem; }
+.hero__value--phone { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.02em; }
+.hero__action { display: inline-flex; align-items: center; gap: 0.5rem; color: #ffd23f; text-decoration: none; font-size: 0.925rem; font-weight: 500; transition: color 0.15s ease; }
+.hero__action:hover { color: #ff8a4c; text-decoration: underline; }
+.hero__action svg { flex-shrink: 0; }
+
+.home-cta {
+  display: inline-block; padding: 0.6rem 1.2rem;
+  background: var(--brand); color: #fff; text-decoration: none;
+  border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid var(--brand); cursor: pointer; font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.home-cta:hover { background: #e03e00; border-color: #e03e00; color: #fff; }
+
+/* Сторінка замовлень */
+.orders-page { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.orders-page__header {
+  display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 2rem; padding: 1.5rem 2rem;
+  background: var(--bg-surface); border: 3px solid var(--brand); border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(255, 69, 0, 0.15);
+}
+.orders-page__title { margin: 0 0 0.25rem; color: var(--brand); font-size: 1.75rem; }
+.orders-page__subtitle { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.orders-page__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+.orders-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; cursor: pointer; font-family: inherit; border: 2px solid transparent; transition: all 0.15s ease;
+}
+.orders-btn--primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+.orders-btn--primary:hover { background: #e03e00; border-color: #e03e00; color: #fff; }
+.orders-btn--ghost { background: var(--bg-surface); color: var(--brand); border-color: var(--brand); }
+.orders-btn--ghost:hover { background: var(--brand); color: #fff; }
+.orders-btn--small { padding: 0.4rem 0.9rem; font-size: 0.875rem; }
+
+.orders-list { display: grid; gap: 1rem; }
+
+/* Картка замовлення */
+.order-card {
+  display: grid; grid-template-columns: 96px 1fr auto;
+  grid-template-areas: "image main quantity" "image footer footer";
+  gap: 0.75rem 1.25rem; padding: 1rem 1.25rem;
+  background: var(--bg-surface); border: 2px solid var(--border-color);
+  border-left: 5px solid var(--brand); border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(255, 69, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.order-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 69, 0, 0.15); }
+
+.order-card__image { grid-area: image; width: 96px; height: 96px; object-fit: cover; border-radius: 8px; align-self: center; }
+.order-card--no-image { grid-template-columns: 1fr auto; grid-template-areas: "main quantity" "footer footer"; }
+
+.order-card__main { grid-area: main; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; min-width: 0; align-self: center; }
+.order-card__id { padding: 0.15rem 0.5rem; background: var(--bg-subtle); color: var(--text-muted); font-size: 0.7rem; font-weight: 600; border-radius: 4px; letter-spacing: 0.03em; }
+.order-card__dish { margin: 0; color: var(--text); font-size: 1.1rem; line-height: 1.3; flex: 1 1 100%; }
+.order-card__meta { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1 1 100%; }
+.order-card__badge { display: inline-block; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 600; border-radius: 999px; }
+.order-card__badge--type { background: var(--bg-subtle); color: var(--brand); }
+.order-card__badge--help { background: var(--bg-subtle); color: #c93400; }
+
+.order-card__quantity { grid-area: quantity; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; padding: 0.5rem 0.75rem; background: var(--bg-subtle); border-radius: 10px; align-self: center; }
+.order-card__quantity-value { font-size: 1.5rem; font-weight: 700; color: var(--brand); line-height: 1; }
+.order-card__quantity-label { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+.order-card__footer { grid-area: footer; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding-top: 0.75rem; border-top: 1px dashed var(--border-color); }
+.order-card__comment { margin: 0; flex: 1 1 100%; color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; }
+.order-card__comment strong { color: var(--text-muted); }
+.order-card__total { color: var(--text-muted); font-size: 0.9rem; white-space: nowrap; }
+.order-card__total strong { color: var(--brand); font-size: 1.05rem; }
+.order-card__actions { display: flex; gap: 0.5rem; margin-left: auto; }
+
+/* Сторінка редагування замовлення */
+.order-edit-page { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+.order-edit-page__header { margin-bottom: 1.5rem; padding: 1.5rem 2rem; background: var(--bg-surface); border: 3px solid var(--brand); border-radius: 16px; box-shadow: 0 8px 24px rgba(255, 69, 0, 0.15); }
+.order-edit-page__title { margin: 0 0 0.25rem; color: var(--brand); font-size: 1.75rem; }
+.order-edit-page__subtitle { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.order-edit-page__grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 900px) { .order-edit-page__grid { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+
+.order-form-card { background: var(--bg-surface); border: 2px solid var(--border-color); border-left: 5px solid var(--brand); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(255, 69, 0, 0.08); }
+.order-form-card__header { padding: 1.25rem 1.5rem; background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); }
+.order-form-card__header h2 { margin: 0 0 0.5rem; text-align: left; color: var(--brand); font-size: 1.2rem; }
+.order-form-card__dish { margin: 0; color: var(--text-muted); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.order-form-card__body { padding: 1.5rem; }
+.order-form-card .form-field { max-width: none; }
+
+.order-edit-page__aside { display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 1rem; }
+.order-summary-card { background: var(--bg-surface); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 12px rgba(255, 69, 0, 0.08); }
+.order-summary-card__title { margin: 0 0 1rem; text-align: left; color: var(--brand); font-size: 1.1rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border-color); }
+.order-summary { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; }
+.order-summary__row { display: grid; grid-template-columns: 1fr; gap: 0.15rem; }
+.order-summary__row dt { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.order-summary__row dd { margin: 0; color: var(--text); font-size: 0.95rem; font-weight: 500; }
+.order-summary__row--full dd { padding: 0.5rem 0.75rem; background: var(--bg-subtle); border-radius: 6px; font-weight: 400; line-height: 1.4; }
+
+.order-edit-page__actions { display: flex; flex-direction: column; gap: 0.5rem; }
+.order-edit-page__actions .app-button { width: 100%; justify-content: center; }
+.app-button-danger { background: var(--bg-surface); color: #c93400; border-color: #c93400; }
+.app-button-danger:hover { background: #c93400; color: #fff; border-color: #c93400; }
+@media (max-width: 900px) { .order-edit-page__aside { position: static; } }
+
+/* =========================================
+   7. АНІМАЦІЇ
+   ========================================= */
+@keyframes bounceRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes bounceLeft { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-5px); } }
+.arrow-bounce-right { display: inline-block; font-size: 1.2rem; animation: bounceRight 1s infinite; }
+.arrow-bounce-left { display: inline-block; font-size: 1.2rem; animation: bounceLeft 1s infinite; }
+
+/* =========================================
+   8. ФУТЕР
+   ========================================= */
+.site-footer { width: 100%; background: #1a1a1a; color: #e6e6e6; margin: 3rem 0 0; padding: 2.5rem 1rem 1.5rem; font-size: 0.95rem; line-height: 1.55; text-align: left; }
+.site-footer__inner { max-width: 1200px; margin: 0 auto; }
+.site-footer__grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 900px) { .site-footer__grid { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.site-footer__col { min-width: 0; }
+.site-footer__heading { font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 0.75rem; }
+.site-footer__address { font-style: normal; margin-bottom: 1.5rem; color: #c9c9c9; }
+.site-footer__address p { margin: 0 0 0.5rem; }
+.site-footer__address a { color: #ff8a4c; text-decoration: none; }
+.site-footer__address a:hover { text-decoration: underline; }
+.site-footer__schedule { list-style: none; padding: 0; margin: 0; }
+.site-footer__schedule li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; color: #c9c9c9; }
+.site-footer__schedule li span:last-child { color: #fff; white-space: nowrap; }
+.site-footer__map { border-radius: 8px; overflow: hidden; margin-bottom: 1rem; background: #2a2a2a; }
+.site-footer__map iframe { display: block; width: 100%; height: 220px; filter: grayscale(0.15); }
+.site-footer__directions { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; border: 1px solid #444; border-radius: 6px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease, border-color 0.15s ease; }
+.site-footer__directions:hover { background: #2a2a2a; border-color: #ff8a4c; color: #ff8a4c; }
+.site-footer__bottom { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid #2f2f2f; font-size: 0.85rem; color: #9a9a9a; }
+@media (min-width: 900px) { .site-footer__bottom { flex-direction: row; justify-content: center; align-items: center; } }
+.site-footer__copyright { margin: 0; }
+
+/* =========================================
+   9. ТЕМНА ТЕМА (Всі виправлення та перевизначення)
+   ========================================= */
+[data-theme="dark"] .site-header { background-color: #cc3700; }
+
+[data-theme="dark"] .dish-card { background-color: var(--bg-card); border-color: #444; }
+[data-theme="dark"] .dish-card:hover { border-color: var(--brand); }
+
+[data-theme="dark"] .form-field input,
+[data-theme="dark"] .form-field textarea,
+[data-theme="dark"] .form-field select {
+  background-color: var(--bg-surface);
+  color: var(--text);
+  border-color: var(--border-input);
+}
+
+[data-theme="dark"] .order-summary-card,
+[data-theme="dark"] .order-form-card,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .order-edit-page__header,
+[data-theme="dark"] .orders-page__header,
+[data-theme="dark"] .menu-block__header,
+[data-theme="dark"] .auth-form {
+  background-color: var(--bg-surface);
+  border-color: #333;
+}
+
+[data-theme="dark"] .order-summary__row--full dd { background-color: var(--bg-subtle); }
+
+[data-theme="dark"] .app-button-secondary,
+[data-theme="dark"] .orders-btn--ghost {
+  background-color: var(--bg-surface);
+  color: var(--brand);
+  border-color: var(--brand);
+}
+[data-theme="dark"] .app-button-secondary:hover,
+[data-theme="dark"] .orders-btn--ghost:hover {
+  background-color: var(--brand);
+  color: #fff;
+}
+
+[data-theme="dark"] .orders-filters-wrapper,
+[data-theme="dark"] .menu-filters,
+[data-theme="dark"] .filters-wrapper {
+  background-color: var(--bg-surface) !important;
+  border-radius: 12px;
+}
+
+[data-theme="dark"] .menu-filters input,
+[data-theme="dark"] .menu-filters select,
+[data-theme="dark"] .order-filters input,
+[data-theme="dark"] .order-filters select {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Жорсткий фікс білих плям у формах та картках */
+[data-theme="dark"] .dish-card .cart-controls,
+[data-theme="dark"] .dish-card__footer,
+[data-theme="dark"] .cart-summary,
+[data-theme="dark"] .floating-cart,
+[data-theme="dark"] .menu-cart,
+[data-theme="dark"] .cart-widget,
+[data-theme="dark"] .cart-banner {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .order-form li[style],
+[data-theme="dark"] .order-form ul li {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .order-form input,
+[data-theme="dark"] .order-form textarea,
+[data-theme="dark"] .order-form select {
+  background-color: var(--bg-surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-input) !important;
+}
+
+[data-theme="dark"] .order-form h3,
+[data-theme="dark"] .order-form label,
+[data-theme="dark"] .order-form span,
+[data-theme="dark"] .order-form strong {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .order-form .field-hint { color: var(--text-muted) !important; }
+
+[data-theme="dark"] .orders-count-text { color: var(--text) !important; }
+[data-theme="dark"] .orders-count-text strong { color: var(--brand); }
+
+[data-theme="dark"] .order-card__comment,
+[data-theme="dark"] .order-card__total { color: var(--text-muted) !important; }
+[data-theme="dark"] .order-card__total strong { color: var(--brand) !important; }
+
+/* =========================================
+   ВІДНОВЛЕННЯ ДИЗАЙНУ ДЛЯ ФОРМИ ТА КАРТКИ
+   ========================================= */
+
+/* 1. Блок вибору "Де буде замовлення?" */
+.order-type {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.order-type legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.order-type__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* 2. Картка замовлення (виправлення сітки) */
+.order-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "main quantity"
+    "footer footer";
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--bg-surface) !important;
+  border: 2px solid var(--border-color);
+  border-left: 5px solid var(--brand);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.order-card__main {
+  grid-area: main;
+}
+
+.order-card__quantity {
+  grid-area: quantity;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  align-self: start;
+}
+
+.order-card__quantity-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.order-card__quantity-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.order-card__footer {
+  grid-area: footer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+  gap: 1rem;
+}
+
+.order-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* =========================================
+   ФІКС БІЛОГО ФОНУ ДЛЯ КОШИКА (ТЕМНА ТЕМА)
+   ========================================= */
+
+/* 1. Блок кошика всередині картки страви (У кошику: 1, Прибрати) */
+[data-theme="dark"] .dish-card .cart-controls,
+[data-theme="dark"] .dish-card .dish-card__cart,
+[data-theme="dark"] .dish-card div[style*="background: white"],
+[data-theme="dark"] .dish-card div[style*="background: #fff"],
+[data-theme="dark"] .dish-card div[style*="background-color: white"],
+[data-theme="dark"] .dish-card div[style*="background: rgb(255, 255, 255)"] {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text) !important;
+}
+
+/* Робимо текст "У кошику" світлим */
+[data-theme="dark"] .dish-card .cart-controls span,
+[data-theme="dark"] .dish-card .dish-card__cart span {
+  color: var(--text) !important;
+}
+
+/* Якщо кнопка "Прибрати" має білий фон */
+[data-theme="dark"] .dish-card button[style*="background: white"],
+[data-theme="dark"] .dish-card button[style*="background: #fff"] {
+  background-color: var(--bg-subtle) !important;
+  color: var(--brand) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* 2. Плаваючий кошик внизу екрана (на сторінці Меню) */
+[data-theme="dark"] .floating-cart,
+[data-theme="dark"] .cart-summary,
+[data-theme="dark"] .menu-cart,
+[data-theme="dark"] .cart-banner,
+[data-theme="dark"] .cart-widget {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text) !important;
+}
+
+/* Робимо текст "У кошику страв: X" світлим */
+[data-theme="dark"] .floating-cart span,
+[data-theme="dark"] .floating-cart p,
+[data-theme="dark"] .cart-summary span,
+[data-theme="dark"] .cart-summary p {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .floating-cart strong,
+[data-theme="dark"] .cart-summary strong {
+  color: var(--brand) !important;
+}
+
+/* =========================================
+   ЯДЕРНИЙ ФІКС БІЛИХ БЛОКІВ (ТЕМНА ТЕМА)
+   ========================================= */
+
+/* 1. Вбиваємо білий фон у всіх блоках всередині картки страви */
+[data-theme="dark"] .dish-card div[style*="background"],
+[data-theme="dark"] .dish-card div[style*="background-color"] {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text) !important;
+}
+
+/* Робимо текст всередині цих блоків світлим */
+[data-theme="dark"] .dish-card div[style*="background"] span,
+[data-theme="dark"] .dish-card div[style*="background"] div,
+[data-theme="dark"] .dish-card div[style*="background"] p {
+  color: var(--text) !important;
+}
+
+/* 2. Вбиваємо білий фон у плаваючого кошика (ловимо по класах, де є слово cart) */
+[data-theme="dark"] [class*="cart"],
+[data-theme="dark"] [class*="Cart"] {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text) !important;
+}
+
+/* Робимо текст у плаваючому кошику світлим, а суму/акценти — помаранчевими */
+[data-theme="dark"] [class*="cart"] span,
+[data-theme="dark"] [class*="cart"] p,
+[data-theme="dark"] [class*="cart"] div {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] [class*="cart"] strong {
+  color: var(--brand) !important;
+}
+
+/* =========================================
+   ФІКС ПЛАВАЮЧОГО КОШИКА (ТЕМНА ТЕМА)
+   ========================================= */
+
+/* Знаходимо блок, який містить текст "У кошику страв" і перефарбовуємо його */
+[data-theme="dark"] div[style*="position: fixed"],
+[data-theme="dark"] div[style*="position: sticky"] {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text) !important;
+}
+
+/* Робимо текст всередині цього блоку світлим */
+[data-theme="dark"] div[style*="position: fixed"] span,
+[data-theme="dark"] div[style*="position: fixed"] p,
+[data-theme="dark"] div[style*="position: sticky"] span,
+[data-theme="dark"] div[style*="position: sticky"] p {
+  color: var(--text) !important;
+}
+
+/* Якщо там є біла рамка або білий фон */
+[data-theme="dark"] div[style*="background: #fff"],
+[data-theme="dark"] div[style*="background: white"],
+[data-theme="dark"] div[style*="background-color: #fff"],
+[data-theme="dark"] div[style*="background-color: white"] {
+  background-color: var(--bg-surface) !important;
+}
+
+/* =========================================
+   МОБІЛЬНА АДАПТАЦІЯ (Телефони)
+   ========================================= */
+@media (max-width: 480px) {
+  /* 1. Сторінки авторизації та реєстрації */
+  .auth-form {
+    padding: 1.5rem 1rem; /* Зменшуємо відступи, щоб текст не вилазив */
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .auth-form .form-field input {
+    font-size: 16px; /* Запобігає автоматичному зуму на iPhone */
+  }
+
+  /* 2. Випадаюче меню користувача (теми, шрифт) */
+  .user-menu__dropdown {
+    position: fixed; /* Фіксуємо меню відносно екрана, а не кнопки */
+    top: 60px; /* Відступ зверху (під хедером) */
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 80vh; /* Щоб меню не виходило за межі екрана */
+    overflow-y: auto;
+  }
+
+  /* 3. Блок вибору "Де буде замовлення?" */
+  .order-type {
+    flex-direction: column; /* Робимо елементи один під одним */
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* =========================================
+   9. ДОДАТКОВІ КОМПОНЕНТИ (виправлення та нові сторінки)
+   Усі кольори — через CSS-змінні, тому працюють і в темній темі.
+   ========================================= */
+
+:root {
+  --success-bg: #e6f4ea;
+  --success-border: #b7e1cd;
+  --success-text: #137333;
+  --notice-bg: #fff4e0;
+  --notice-border: #f2cf8f;
+  --notice-text: #7a4b00;
+}
+
+[data-theme="dark"] {
+  --success-bg: #16301f;
+  --success-border: #2c6b44;
+  --success-text: #8fd9a8;
+  --notice-bg: #3a2d12;
+  --notice-border: #7a5a1d;
+  --notice-text: #f2cf8f;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a.app-button {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.state-block { padding: 2rem; }
+.form-message { margin-bottom: 1rem; }
+.form-actions--spaced { margin-top: 1.5rem; }
+.page-title-center { text-align: center; margin-bottom: 1rem; }
+
+.error-boundary {
+  max-width: 36rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.demo-banner {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--notice-bg);
+  border-bottom: 1px solid var(--notice-border);
+  color: var(--notice-text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.operation-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 8px;
+}
+.operation-notice__text { margin: 0; color: var(--success-text); font-weight: 600; }
+
+.form-success {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 8px;
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.auth-form__switch { margin-top: 1rem; text-align: center; }
+
+/* Налаштування в меню користувача (тема, розмір шрифту) */
+.setting-group {
+  padding: 10px 15px;
+  border-top: 1px solid var(--border-color);
+}
+.setting-group__label {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.setting-group__buttons { display: flex; gap: 8px; }
+.setting-btn {
+  flex: 1;
+  padding: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.setting-btn--lg { font-size: 1.1rem; }
+.setting-btn--xl { font-size: 1.3rem; }
+.setting-btn--active { border: 2px solid var(--brand); }
+
+/* Кошик: панель на картці страви та підсумок у меню */
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.cart-panel__row { display: flex; justify-content: space-between; align-items: center; }
+.cart-panel__count { font-weight: bold; color: var(--brand); }
+.cart-panel__link { padding: 0.5rem; text-align: center; text-decoration: none; }
+
+.cart-summary {
+  max-width: 800px;
+  margin: 1rem auto;
+  padding: 1rem;
+  background: var(--bg-surface);
+  border: 2px solid var(--brand);
+  border-radius: 12px;
+  text-align: center;
+}
+.cart-summary__text { margin: 0 0 10px; font-size: 1.2rem; color: var(--text); }
+.cart-summary__text strong { color: var(--brand); }
+
+/* Сторінка страви */
+.dish-details { max-width: 56rem; margin: 0 auto; }
+.dish-details__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.dish-details__image {
+  width: 100%;
+  max-height: 24rem;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+@media (min-width: 48rem) {
+  .dish-details__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Контакти */
+.contacts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 48rem) {
+  .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.contact-info { font-style: normal; }
+.schedule-list { margin: 0; padding: 0; list-style: none; }
+.schedule-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.map-frame iframe,
+.site-footer__map iframe { border: 0; display: block; width: 100%; }
+
+/* Профіль */
+.profile-page { max-width: 36rem; margin: 0 auto; }
+.profile-card {
+  padding: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+.profile-card__email { color: var(--text-muted); }
+.profile-card__links { margin-top: 1.5rem; text-align: center; }
+
+/* Замовлення: список, картка, форма, деталі */
+.orders-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.orders-toolbar__group { display: flex; gap: 10px; flex-wrap: wrap; }
+.orders-count-text { margin-bottom: 1rem; }
+.order-filters { margin-bottom: 2rem; }
+
+.order-edit-page__header--split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.order-edit-page__cta { display: flex; align-items: center; gap: 12px; }
+.order-edit-page__cta .app-button { white-space: nowrap; }
+.order-edit-page__actions { margin-top: 1rem; }
+
+.order-card__head { display: flex; align-items: center; gap: 10px; width: 100%; }
+.order-card__items { display: flex; flex-wrap: wrap; gap: 1rem; width: 100%; margin-top: 0.5rem; }
+.order-card__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+}
+.order-card__thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.order-card__item-name { margin-bottom: 4px; font-weight: bold; font-size: 0.95rem; color: var(--text); }
+.order-card__item-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+.order-form__heading { color: var(--brand); }
+.order-form__items { margin: 0; padding: 0; list-style: none; }
+.order-form__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.order-form__thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.order-form__item-info { flex: 1; color: var(--text); }
+.order-form__item-price { font-size: 0.9rem; color: var(--text-muted); }
+.order-form__qty { width: 100px; }
+.order-form__qty input {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--text);
+}
+.order-summary__list { margin: 0; padding-left: 20px; }
+
+.order-details-card { max-width: 700px; margin: 2rem auto; }
+.order-details__total { color: var(--brand); font-size: 1.2rem; }
+.order-details__list { margin: 10px 0 0; padding: 0; list-style: none; }
+.order-details__item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.order-details__thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; }
+.order-details__item-info { flex: 1; }
+.order-details__item-name { font-weight: bold; color: var(--text); }
+.order-details__item-meta { font-size: 0.9rem; color: var(--text-muted); }
+.order-details__item-sum { font-weight: bold; color: var(--text); }
+.order-details__comment { padding: 10px; background: var(--bg-subtle); border-radius: 8px; }
+.order-details__actions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   СТОРІНКИ ВХОДУ ТА РЕЄСТРАЦІЇ
+   ========================================= */
+.auth-form {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 28rem);
+  margin: 0 auto 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--bg-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form .form-field input {
+  box-sizing: border-box;
+}
+
+.auth-form .form-actions {
+  justify-content: center;
+}
+
+.auth-form .app-button {
+  width: 100%;
+}
+
+/* Сторінка контактів: картка з рамкою */
+.contacts-page {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 75rem);
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--bg-surface);
+  border: 2px solid var(--brand);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(255, 69, 0, 0.15);
+}
+
+.contacts-page h1 {
+  margin-top: 0;
+}
+
+/* Сторінка "Мої замовлення": відступи від країв */
+.orders-list-page {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem;
+}

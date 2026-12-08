@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boryslavo.example/schemas/order.json",
+  "title": "Order",
+  "description": "Замовлення відвідувача (запис таблиці orders). Серверна частина описана також у docs/supabase-schema.sql.",
+  "type": "object",
+  "required": ["items", "orderType", "needsHelp"],
+  "properties": {
+    "id": { "type": "string", "description": "Ідентифікатор (uuid у Supabase, ord-XXXXXXXX у демо-режимі)" },
+    "user_id": { "type": "string", "description": "Власник замовлення (auth.users.id); у демо-режимі — ownerId" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["dishId", "quantity"],
+        "properties": {
+          "dishId": { "type": "string", "pattern": "^dish-\\d{3}$" },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 10 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "comment": { "type": "string", "maxLength": 300, "description": "Порожній або 5–300 символів" },
+    "needsHelp": { "type": "boolean", "description": "Обов'язково true, якщо сумарно понад 5 порцій" },
+    "orderType": { "enum": ["table", "takeaway"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}
